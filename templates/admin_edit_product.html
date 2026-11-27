@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<section class="inner-page narrow"><p class="eyebrow">CONTROL ROOM</p><h1 class="page-title">EDIT PRODUCT<span>.</span></h1><form class="checkout-form" method="post" enctype="multipart/form-data">
+<label>{{ t.product_name }}<input name="name" value="{{ product.name }}" required></label>
+<label>{{ t.description }}<textarea name="description">{{ product.description }}</textarea></label>
+<label>{{ t.price }}<input type="number" name="price" min="1" value="{{ product.price }}" required></label>
+<label>{{ t.category }}<select name="category_id" required>{% for c in categories %}<option value="{{ c.id }}" {% if c.id == product.category_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>{{ t.sizes }}<input name="sizes" value="{{ product.sizes }}"></label>
+<label>{{ t.stock }}<input type="number" name="stock" min="0" value="{{ product.stock }}" required></label>
+<label>{{ t.image }}<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label>
+<button class="button button-dark full-button">{{ t.save_product }}</button></form></section>{% endblock %}

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ t.thanks }} — RAVEN STYLE{% endblock %}{% block content %}<section class="inner-page success"><p class="eyebrow">ORDER RECEIVED</p><h1 class="page-title">{{ t.thanks }}<span>.</span></h1><p>{{ name }}, {{ t.received }}</p><a class="button button-dark" href="{{ url_for('home') }}">{{ t.back }}</a></section>{% endblock %}

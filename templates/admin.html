@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ t.admin }} — RAVEN STYLE{% endblock %}{% block content %}
+<section class="inner-page">
+<div class="admin-head"><div><p class="eyebrow">CONTROL ROOM</p><h1 class="page-title">{{ t.admin }}<span>.</span></h1></div><form method="post" action="{{ url_for('admin_logout') }}"><button class="button button-outline">{{ t.logout }}</button></form></div>
+<div class="admin-columns">
+<section class="admin-panel"><h2>{{ t.add_product }}</h2><form class="checkout-form" method="post" action="{{ url_for('admin_add_product') }}" enctype="multipart/form-data">
+<label>{{ t.product_name }}<input name="name" required maxlength="120"></label><label>{{ t.description }}<textarea name="description"></textarea></label>
+<label>{{ t.price }}<input type="number" name="price" min="1" required></label>
+<label>{{ t.category }}<select name="category_id" required>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>{{ t.sizes }}<input name="sizes" placeholder="S, M, L, XL"></label><label>{{ t.stock }}<input type="number" name="stock" min="0" value="1" required></label>
+<label>{{ t.image }}<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" required></label>
+<button class="button button-dark full-button">{{ t.save_product }}</button></form></section>
+<section class="admin-panel"><h2>{{ t.manage_categories }}</h2><form class="checkout-form" method="post" action="{{ url_for('admin_add_category') }}"><label>{{ t.category_name }}<input name="name" required maxlength="60"></label><button class="button button-outline">{{ t.add_category }}</button></form>
+<div class="admin-items">{% for c in categories %}<div class="admin-item"><b>{{ c.name }}</b><form method="post" action="{{ url_for('admin_delete_category', category_id=c.id) }}" onsubmit="return confirm('Delete category?')"><button class="button button-outline small-button">{{ t.delete }}</button></form></div>{% endfor %}</div></section></div>
+<section class="admin-panel"><h2>{{ t.manage_products }} ({{ products|length }})</h2>{% if products %}<div class="admin-items">{% for p in products %}<div class="admin-item">{% if p.image %}<img class="admin-thumb" src="{{ url_for('static', filename='uploads/' ~ p.image) }}" alt="">{% endif %}<div class="admin-product-info"><b>{{ p.name }}</b><small>{{ p.category_name or '—' }} · {{ p.price }} сом · {{ p.stock }} шт.</small></div><a class="button button-outline small-button" href="{{ url_for('admin_edit_product', product_id=p.id) }}">EDIT</a><form method="post" action="{{ url_for('admin_delete_product', product_id=p.id) }}" onsubmit="return confirm('Delete product?')"><button class="button button-outline small-button">{{ t.delete }}</button></form></div>{% endfor %}</div>{% else %}<p class="empty">{{ t.no_products }}</p>{% endif %}</section>
+<section class="admin-panel"><h2>{{ t.orders }}</h2>{% if orders %}<div class="orders">{% for o in orders %}<article class="order"><div><b>#{{ o.id }} · {{ o.customer }}</b><p>{{ o.phone }} · {{ o.address }}</p><p>{{ o.items }}</p></div><strong>{{ o.total }} сом</strong><small>{{ o.created_at }}</small></article>{% endfor %}</div>{% else %}<p class="empty">{{ t.no_orders }}</p>{% endif %}</section>
+</section>{% endblock %}
